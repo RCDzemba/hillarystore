@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Hillary Beauty Store</title>
+  <meta name="description" content="Discover the story behind Hillary Beauty Store. Learn about our passion for exclusive fragrances, craftsmanship, and commitment to quality." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    /* Reset + base */
+    :root{
+      --bg:#ffffff;
+      --card:#f9f9f9;
+      --text:#333333;
+      --muted:#666666;
+      --accent:#1882ce;
+      --border:#e0e0e0;
+      --hover:#f0f0f0;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    
+    /* Improved spacing */
+    section {
+      margin: 60px 0;
+    }
+
+    /* container */
+    .wrap{max-width:1200px;margin:32px auto;padding:0 20px}
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:24px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:58px;height:58px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    nav{display:flex;gap:24px;align-items:center}
+    .nav-a{color:var(--muted);font-size:14px;transition:color 0.2s}
+    .nav-a:hover{color:var(--accent)}
+    .cta{
+      background:transparent;
+      border:1px solid var(--accent);
+      padding:8px 16px;
+      border-radius:12px;
+      color:var(--accent);
+      font-weight:600;
+      transition: all 0.2s;
+    }
+    .cta:hover{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    /* About Hero */
+    .about-hero{
+      text-align:center;
+      margin-bottom:80px;
+      padding:60px 0;
+    }
+    .about-hero h2{
+      font-size:48px;
+      margin-bottom:24px;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .about-hero p{
+      color:var(--muted);
+      font-size:20px;
+      max-width:700px;
+      margin:0 auto;
+    }
+
+    /* Story Section */
+    .story-section{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+      margin-bottom:80px;
+    }
+    .story-image{
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(0,0,0,0.1);
+    }
+    .story-image img{
+      width:100%;
+      height:500px;
+      object-fit:cover;
+      transition:transform 0.5s;
+    }
+    .story-image:hover img{
+      transform:scale(1.05);
+    }
+    .story-content h3{
+      font-size:32px;
+      margin-bottom:24px;
+      color:var(--accent);
+    }
+    .story-content p{
+      color:var(--muted);
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    /* Values Section */
+    .values-section{
+      margin-bottom:80px;
+    }
+    .values-section h3{
+      text-align:center;
+      font-size:32px;
+      margin-bottom:60px;
+      color:var(--accent);
+    }
+    .values-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+    .value-card{
+      background:var(--card);
+      padding:40px 30px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      text-align:center;
+      transition:all 0.3s;
+    }
+    .value-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      border-color:var(--accent);
+    }
+    .value-icon{
+      width:80px;
+      height:80px;
+      margin:0 auto 24px;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+    .value-card h4{
+      font-size:20px;
+      margin-bottom:16px;
+    }
+    .value-card p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Team Section */
+    .team-section{
+      margin-bottom:80px;
+    }
+    .team-section h3{
+      text-align:center;
+      font-size:32px;
+      margin-bottom:60px;
+      color:var(--accent);
+    }
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+    }
+    .team-member{
+      text-align:center;
+    }
+    .member-photo{
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      margin:0 auto 20px;
+      overflow:hidden;
+      border:3px solid var(--accent);
+    }
+    .member-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .team-member h4{
+      font-size:18px;
+      margin-bottom:8px;
+    }
+    .team-member p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Craftsmanship Section */
+    .craft-section{
+      background:var(--card);
+      padding:80px 0;
+      border-radius:var(--radius);
+      margin-bottom:80px;
+    }
+    .craft-content{
+      max-width:800px;
+      margin:0 auto;
+      text-align:center;
+    }
+    .craft-content h3{
+      font-size:32px;
+      margin-bottom:24px;
+      color:var(--accent);
+    }
+    .craft-content p{
+      color:var(--muted);
+      font-size:18px;
+      margin-bottom:30px;
+    }
+    .craft-stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+      margin-top:60px;
+    }
+    .stat-item{
+      text-align:center;
+    }
+    .stat-number{
+      font-size:48px;
+      font-weight:700;
+      color:var(--accent);
+      margin-bottom:8px;
+    }
+    .stat-label{
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    /* CTA Section */
+    .cta-section{
+      text-align:center;
+      padding:80px 0;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      color:white;
+      border-radius:var(--radius);
+    }
+    .cta-section h3{
+      font-size:36px;
+      margin-bottom:24px;
+    }
+    .cta-section p{
+      font-size:18px;
+      margin-bottom:40px;
+      opacity:0.9;
+    }
+    .btn{
+      padding:16px 32px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s;
+      border:none;
+      font-size:16px;
+    }
+    .btn-primary{
+      background:white;
+      color:var(--accent);
+    }
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer{
+      margin-top:80px;
+      padding:40px 0;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      background: var(--card);
+    }
+    .foot-grid{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .small{font-size:13px}
+
+    /* responsive */
+    @media(max-width:1200px){
+      .team-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+      .craft-stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+    
+    @media(max-width:992px){
+      .story-section{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+      .values-grid{
+        grid-template-columns:1fr;
+        gap:20px;
+      }
+      .about-hero h2{
+        font-size:36px;
+      }
+      .about-hero p{
+        font-size:18px;
+      }
+    }
+    
+    @media(max-width:768px){
+      .team-grid{
+        grid-template-columns:1fr;
+      }
+      .craft-stats{
+        grid-template-columns:1fr;
+      }
+      .about-hero{
+        padding:40px 0;
+      }
+      .about-hero h2{
+        font-size:32px;
+      }
+      .story-content h3{
+        font-size:28px;
+      }
+      .values-section h3,
+      .team-section h3,
+      .craft-content h3{
+        font-size:28px;
+      }
+    }
+    
+    @media(max-width:600px){
+      nav{display:none}
+      .logo{width:48px;height:48px}
+      .foot-grid {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .value-card{
+        padding:30px 20px;
+      }
+      .cta-section{
+        padding:60px 20px;
+      }
+      .cta-section h3{
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="logo-hillary.png" alt="Hillary Beauty Store logo" style="width:120px;height:auto;">
+        <div>
+          <h1 style="margin:0;font-size:18px">Online-Store</h1>
+          <div style="font-size:13px;color:var(--muted)">Exclusive Perfumes</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="nav-a" href="index.html">Home</a>
+        <a class="nav-a" href="collections.html">Collections</a>
+        <a class="nav-a" href="about.html">About</a>
+        <a class="cta" href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- About Hero -->
+      <section class="about-hero">
+        <h2>Crafting Signature Scents</h2>
+        <p>For over a decade, Hillary Beauty Store has been curating exceptional fragrances that tell stories, evoke emotions, and create lasting impressions.</p>
+      </section>
+
+      <!-- Our Story -->
+      <section class="story-section">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?q=80&w=1074&auto=format&fit=crop" alt="Perfume craftsmanship">
+        </div>
+        <div class="story-content">
+          <h3>Our Story</h3>
+          <p>Founded in 2013 by Hillary Mbeki, our journey began with a simple vision: to bring the world's most exquisite fragrances to South Africa. What started as a small boutique in Rosebank has grown into a beloved destination for fragrance enthusiasts across the country.</p>
+          <p>We believe that a signature scent is more than just a fragrance—it's an extension of personality, a memory in the making, and a statement of individuality. Each bottle in our collection is carefully selected for its unique character, quality ingredients, and lasting presence.</p>
+          <p>Today, we continue to honor our founding principles while embracing innovation, constantly seeking out new and exciting scents from both established houses and emerging perfumers.</p>
+        </div>
+      </section>
+
+      <!-- Our Values -->
+      <section class="values-section">
+        <h3>Our Values</h3>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="white" stroke-width="2"/>
+                <path d="M19.4 15C19.2669 15.3012 19.1339 15.6024 19.0008 15.9036C18.5291 16.9518 18.0574 18 17.4 18.6C16.8 19.2 15.7333 19.6667 15 19.9C14.2667 20.1333 13.1333 20.1333 12 20.1333C10.8667 20.1333 9.73333 20.1333 9 19.9C8.26667 19.6667 7.2 19.2 6.6 18.6C6 18 5.47094 16.9518 4.99918 15.9036C4.86612 15.6024 4.73306 15.3012 4.6 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.6 9C4.73306 8.6988 4.86612 8.3976 4.99918 8.0964C5.47094 7.0482 6 6 6.6 5.4C7.2 4.8 8.26667 4.33333 9 4.1C9.73333 3.86667 10.8667 3.86667 12 3.86667C13.1333 3.86667 14.2667 3.86667 15 4.1C15.7333 4.33333 16.8 4.8 17.4 5.4C18 6 18.5291 7.0482 19.0008 8.0964C19.1339 8.3976 19.2669 8.6988 19.4 9" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Quality First</h4>
+            <p>We source only the finest ingredients and work with reputable perfumers to ensure every fragrance meets our exacting standards.</p>
+          </div>
+          
+          <div class="value-card">
+            <div class="value-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="white" stroke-width="2"/>
+                <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="white" stroke-width="2"/>
+              </svg>
+            </div>
+            <h4>Personal Service</h4>
+            <p>Our fragrance experts provide personalized consultations to help you find the perfect scent that matches your personality and style.</p>
+          </div>
+          
+          <div class="value-card">
+            <div class="value-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="white" stroke-width="2"/>
+                <path d="M7 3H5C3.89543 3 3 3.89543 3 5V7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 3H19C20.1046 3 21 3.89543 21 5V7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 21H5C3.89543 21 3 20.1046 3 19V17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17 21H19C20.1046 21 21 20.1046 21 19V17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Sustainability</h4>
+            <p>We're committed to ethical sourcing, environmentally friendly packaging, and supporting local communities through our business practices.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Team -->
+      <section class="team-section">
+        <h3>Meet Our Founders</h3>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="member-photo">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1000&auto=format&fit=crop" alt="Hillary Mbeki">
+            </div>
+            <h4>Hillary Samson</h4>
+            <p>Founder & Creative Director</p>
+          </div>
+          
+          <div class="team-member">
+            <div class="member-photo">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=1000&auto=format&fit=crop" alt="David Chen">
+            </div>
+            <h4>John Chen</h4>
+            <p>Head Perfumer</p>
+          </div>
+          
+          <div class="team-member">
+            <div class="member-photo">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=1000&auto=format&fit=crop" alt="Sarah Johnson">
+            </div>
+            <h4>Rifumo Maluleke</h4>
+            <p>Customer Experience Manager</p>
+          </div>
+          
+          <div class="team-member">
+            <div class="member-photo">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" alt="Michael Rodriguez">
+            </div>
+            <h4>Cavin Maluleke</h4>
+            <p>Retail Operations</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Craftsmanship -->
+      <section class="craft-section">
+        <div class="craft-content">
+          <h3>The Art of Perfumery</h3>
+          <p>At Hillary Beauty Store, we understand that creating a memorable fragrance is both an art and a science. Our process involves careful selection of raw materials, precise blending techniques, and extensive testing to ensure each scent tells its own unique story.</p>
+          <p>We work with master perfumers from around the world, combining traditional techniques with modern innovation to create fragrances that are both timeless and contemporary.</p>
+          
+          <div class="craft-stats">
+            <div class="stat-item">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">200+</div>
+              <div class="stat-label">Exclusive Scents</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">50K+</div>
+              <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">15</div>
+              <div class="stat-label">Awards Won</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section">
+        <h3>Ready to Find Your Signature Scent?</h3>
+        <p>Discover our curated collection of exclusive fragrances and experience the difference quality makes.</p>
+        <a href="collections.html" class="btn btn-primary">Explore Collections</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <strong>Hillary Beauty Store</strong>
+          <div class="small" style="margin-top:8px">Crafted fragrances • South Africa</div>
+        </div>
+        <div class="small">
+          <div><strong>Support</strong></div>
+          <div style="margin-top:8px">Shipping • Returns • FAQ</div>
+        </div>
+        <div class="small">
+          <div><strong>Legal</strong></div>
+          <div style="margin-top:8px">Terms • Privacy</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple animation for stats counter
+    function animateStats() {
+      const stats = document.querySelectorAll('.stat-number');
+      stats.forEach(stat => {
+        const target = parseInt(stat.textContent);
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            stat.textContent = target + '+';
+            clearInterval(timer);
+          } else {
+            stat.textContent = Math.floor(current) + '+';
+          }
+        }, 30);
+      });
+    }
+
+    // Animate stats when they come into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateStats();
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    // Start observing when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const craftSection = document.querySelector('.craft-section');
+      if (craftSection) {
+        observer.observe(craftSection);
+      }
+    });
+  </script>
+</body>
+</html>

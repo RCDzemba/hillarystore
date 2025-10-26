@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LuxEden Collections — Exclusive Perfume Series</title>
+  <meta name="description" content="Discover LuxEden's curated perfume collections — Floral Essence, Oud & Amber, Fresh & Citrus, and Signature Unisex. Elegant, timeless scents for every mood." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#f9f9f9;
+      --text:#333333;
+      --muted:#666666;
+      --accent:#1882ce;
+      --border:#e0e0e0;
+      --hover:#f0f0f0;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background: var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block;border-radius:12px}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px 20px}
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:24px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:58px;height:58px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#f6e7c3);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    nav{display:flex;gap:24px;align-items:center}
+    .nav-a{color:var(--muted);font-size:14px;transition:color 0.2s}
+    .nav-a:hover{color:var(--accent)}
+    .cta{
+      border:1px solid var(--accent);
+      padding:8px 16px;
+      border-radius:12px;
+      color:var(--accent);
+      font-weight:600;
+      transition: all 0.2s;
+    }
+    .cta:hover{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    h2{font-size:32px;margin-bottom:8px}
+    p{color:var(--muted)}
+
+    /* Collections Grid with Responsive Breakpoints */
+    .collection-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:24px;
+      margin-top:40px
+    }
+    .collection{
+      background:var(--card);
+      padding:20px;
+      border-radius:var(--radius);
+      border: 1px solid var(--border);
+      box-shadow:0 6px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .collection:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border-color: var(--accent);
+    }
+    .collection img{
+      height:280px;
+      object-fit:cover;
+      margin-bottom:16px;
+      transition: transform 0.3s;
+    }
+    .collection:hover img {
+      transform: scale(1.02);
+    }
+    .btn{
+      display:inline-block;
+      margin-top:14px;
+      background:var(--accent);
+      color:#fff;
+      font-weight:600;
+      padding:10px 16px;
+      border-radius:10px;
+      transition:0.3s ease all;
+    }
+    .btn:hover{
+      background:#a0780a;
+      transform:translateY(-2px);
+      box-shadow:0 4px 12px rgba(184,134,11,0.3);
+    }
+
+    footer{
+      margin-top:80px;
+      padding:40px 0;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      background: var(--card);
+    }
+    .foot-grid{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap
+    }
+    .small{font-size:13px}
+
+    /* Responsive Breakpoints */
+    
+    /* 1200px+: 4 columns (default) */
+    
+    /* 992px-1200px: 3 columns */
+    @media(max-width:1200px){
+      .collection-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+    }
+    
+    /* 768px-992px: 2 columns */
+    @media(max-width:992px){
+      .collection-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+      .collection img {
+        height: 240px;
+      }
+    }
+    
+    /* 480px-768px: 2 columns (mobile parallel layout) */
+    @media(max-width:768px){
+      .collection-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap: 16px;
+      }
+      .collection {
+        padding: 16px;
+      }
+      .collection img {
+        height: 200px;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      nav {
+        gap: 18px;
+      }
+    }
+    
+    /* 360px-480px: 2 columns (small mobile parallel layout) */
+    @media(max-width:480px){
+      .collection-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap: 12px;
+      }
+      .collection {
+        padding: 12px;
+      }
+      .collection img {
+        height: 160px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p {
+        font-size: 14px;
+      }
+      .btn {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      nav {
+        display: none;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+      }
+    }
+    
+    /* Extra small screens - maintain 2 columns but adjust spacing */
+    @media(max-width:360px){
+      .collection-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap: 10px;
+      }
+      .collection {
+        padding: 10px;
+      }
+      .collection img {
+        height: 140px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+                <img src="logo-hillary.png" alt="LuxEden logo" style="width:150px;height:auto;">
+      <div>
+               <h1 style="margin:0;font-size:18px">Online-Store</h1>
+               <div style="font-size:13px;color:var(--muted)">Exclusive Perfumes</div>
+       </div>
+    </div>
+      <nav>
+        <a class="nav-a" href="index.html">Home</a>
+        <a class="nav-a" href="collections.html">Collections</a>
+        <a class="nav-a" href="#about">About</a>
+        <a class="cta" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Our Curated Collections</h2>
+        <p>Explore Hillary's signature themed perfume series — crafted for elegance, presence, and timeless allure.</p>
+
+        <div class="collection-grid">
+
+          <div class="collection">
+            <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1200&auto=format&fit=crop" alt="Floral Essence">
+            <h3>Floral Essence Collection</h3>
+            <p>Delicate, romantic and graceful. A bouquet of blossoms wrapped in modern femininity.</p>
+            <a class="btn" href="floral.html">View Collection</a>
+          </div>
+
+          <div class="collection">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop" alt="Oud & Amber">
+            <h3>Oud & Amber Collection</h3>
+            <p>Rich, sensual and powerful. Deep oud accords balanced with golden amber warmth.</p>
+            <a class="btn" href="oud.html">View Collection</a>
+          </div>
+
+          <div class="collection">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop" alt="Fresh & Citrus">
+            <h3>Fresh & Citrus Collection</h3>
+            <p>Energetic, clean and modern. Zesty citrus notes meet crisp, breezy accords for everyday confidence.</p>
+            <a class="btn" href="citrus.html">View Collection</a>
+          </div>
+
+          <div class="collection">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Signature Unisex">
+            <h3>Signature Unisex Collection</h3>
+            <p>Minimalist sophistication. Balanced blends that transcend gender — crafted for everyone.</p>
+            <a class="btn" href="unisex.html">View Collection</a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <strong>LuxEden</strong>
+          <div class="small" style="margin-top:8px">Crafted fragrances • South Africa</div>
+        </div>
+        <div class="small">
+          <strong>Support</strong><br>
+          Shipping • Returns • FAQ
+        </div>
+        <div class="small">
+          <strong>Legal</strong><br>
+          Terms • Privacy
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

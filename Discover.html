@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discover Fragrances - Hillary Beauty Store</title>
+  <meta name="description" content="Explore the world of fragrances. Learn about scent families, fragrance notes, and find your perfect signature scent with our expert guides." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    /* Reset + base */
+    :root{
+      --bg:#ffffff;
+      --card:#f9f9f9;
+      --text:#333333;
+      --muted:#666666;
+      --accent:#1882ce;
+      --border:#e0e0e0;
+      --hover:#f0f0f0;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    
+    /* Improved spacing */
+    section {
+      margin: 60px 0;
+    }
+
+    /* container */
+    .wrap{max-width:1200px;margin:32px auto;padding:0 20px}
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:24px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:58px;height:58px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-size:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    nav{display:flex;gap:24px;align-items:center}
+    .nav-a{color:var(--muted);font-size:14px;transition:color 0.2s}
+    .nav-a:hover{color:var(--accent)}
+    .cta{
+      background:transparent;
+      border:1px solid var(--accent);
+      padding:8px 16px;
+      border-radius:12px;
+      color:var(--accent);
+      font-weight:600;
+      transition: all 0.2s;
+    }
+    .cta:hover{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    /* Discover Hero */
+    .discover-hero{
+      text-align:center;
+      margin-bottom:80px;
+      padding:60px 0;
+    }
+    .discover-hero h2{
+      font-size:48px;
+      margin-bottom:24px;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .discover-hero p{
+      color:var(--muted);
+      font-size:20px;
+      max-width:700px;
+      margin:0 auto;
+    }
+
+    /* Scent Families */
+    .families-section{
+      margin-bottom:80px;
+    }
+    .section-header{
+      text-align:center;
+      margin-bottom:60px;
+    }
+    .section-header h3{
+      font-size:32px;
+      margin-bottom:16px;
+      color:var(--accent);
+    }
+    .section-header p{
+      color:var(--muted);
+      max-width:600px;
+      margin:0 auto;
+    }
+    .families-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+    }
+    .family-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      transition:all 0.3s;
+      cursor:pointer;
+    }
+    .family-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 30px rgba(0,0,0,0.1);
+      border-color:var(--accent);
+    }
+    .family-image{
+      height:200px;
+      overflow:hidden;
+    }
+    .family-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform 0.5s;
+    }
+    .family-card:hover .family-image img{
+      transform:scale(1.1);
+    }
+    .family-content{
+      padding:24px;
+    }
+    .family-content h4{
+      font-size:20px;
+      margin-bottom:12px;
+      color:var(--accent);
+    }
+    .family-content p{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:16px;
+    }
+    .family-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .tag{
+      background:var(--bg);
+      padding:4px 12px;
+      border-radius:20px;
+      font-size:12px;
+      color:var(--accent);
+      border:1px solid var(--accent);
+    }
+
+    /* Fragrance Notes */
+    .notes-section{
+      margin-bottom:80px;
+    }
+    .notes-explainer{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+      margin-bottom:60px;
+    }
+    .notes-visual{
+      position:relative;
+      height:400px;
+      background:linear-gradient(135deg,#f9f9f9,#ffffff);
+      border-radius:var(--radius);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--border);
+    }
+    .pyramid{
+      width:200px;
+      height:200px;
+      position:relative;
+    }
+    .pyramid-layer{
+      position:absolute;
+      width:100%;
+      text-align:center;
+      padding:12px;
+      color:white;
+      font-weight:600;
+    }
+    .top-notes{
+      top:0;
+      background:var(--accent);
+      border-radius:var(--radius) var(--radius) 0 0;
+    }
+    .heart-notes{
+      top:60px;
+      background:#48c8e2;
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+    .base-notes{
+      top:120px;
+      background:#126ba8;
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+    .notes-content h4{
+      font-size:24px;
+      margin-bottom:20px;
+      color:var(--accent);
+    }
+    .notes-content p{
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    /* Seasonal Guide */
+    .seasonal-section{
+      margin-bottom:80px;
+    }
+    .seasonal-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+    }
+    .season-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:30px;
+      text-align:center;
+      border:1px solid var(--border);
+      transition:all 0.3s;
+    }
+    .season-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+    .season-icon{
+      width:80px;
+      height:80px;
+      margin:0 auto 20px;
+      background:var(--accent);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+    .season-card h4{
+      font-size:20px;
+      margin-bottom:16px;
+      color:var(--accent);
+    }
+    .season-card p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Scent Finder Quiz */
+    .quiz-section{
+      background:var(--card);
+      padding:80px 0;
+      border-radius:var(--radius);
+      margin-bottom:80px;
+    }
+    .quiz-content{
+      max-width:800px;
+      margin:0 auto;
+      text-align:center;
+    }
+    .quiz-content h3{
+      font-size:32px;
+      margin-bottom:24px;
+      color:var(--accent);
+    }
+    .quiz-content p{
+      color:var(--muted);
+      font-size:18px;
+      margin-bottom:40px;
+    }
+    .quiz-features{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+      margin-top:60px;
+    }
+    .feature-item{
+      text-align:center;
+    }
+    .feature-icon{
+      width:60px;
+      height:60px;
+      margin:0 auto 20px;
+      background:var(--accent);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+    .feature-item h4{
+      font-size:18px;
+      margin-bottom:12px;
+    }
+    .feature-item p{
+      font-size:14px;
+      margin:0;
+    }
+
+    /* Blog Preview */
+    .blog-section{
+      margin-bottom:80px;
+    }
+    .blog-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+    .blog-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid var(--border);
+      transition:all 0.3s;
+    }
+    .blog-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+    .blog-image{
+      height:200px;
+      overflow:hidden;
+    }
+    .blog-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform 0.5s;
+    }
+    .blog-card:hover .blog-image img{
+      transform:scale(1.1);
+    }
+    .blog-content{
+      padding:24px;
+    }
+    .blog-meta{
+      color:var(--accent);
+      font-size:12px;
+      margin-bottom:12px;
+      text-transform:uppercase;
+      font-weight:600;
+    }
+    .blog-content h4{
+      font-size:18px;
+      margin-bottom:12px;
+      line-height:1.4;
+    }
+    .blog-content p{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:16px;
+    }
+    .read-more{
+      color:var(--accent);
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* CTA Section */
+    .cta-section{
+      text-align:center;
+      padding:80px 0;
+      background:linear-gradient(135deg,var(--accent),#48c8e2);
+      color:white;
+      border-radius:var(--radius);
+    }
+    .cta-section h3{
+      font-size:36px;
+      margin-bottom:24px;
+    }
+    .cta-section p{
+      font-size:18px;
+      margin-bottom:40px;
+      opacity:0.9;
+    }
+    .btn{
+      padding:16px 32px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s;
+      border:none;
+      font-size:16px;
+    }
+    .btn-primary{
+      background:white;
+      color:var(--accent);
+    }
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer{
+      margin-top:80px;
+      padding:40px 0;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      background: var(--card);
+    }
+    .foot-grid{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .small{font-size:13px}
+
+    /* responsive */
+    @media(max-width:1200px){
+      .families-grid,
+      .seasonal-grid,
+      .blog-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+      .quiz-features{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+    
+    @media(max-width:992px){
+      .notes-explainer{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+      .discover-hero h2{
+        font-size:36px;
+      }
+      .discover-hero p{
+        font-size:18px;
+      }
+    }
+    
+    @media(max-width:768px){
+      .families-grid,
+      .seasonal-grid,
+      .blog-grid{
+        grid-template-columns:1fr;
+      }
+      .quiz-features{
+        grid-template-columns:1fr;
+      }
+      .discover-hero{
+        padding:40px 0;
+      }
+      .discover-hero h2{
+        font-size:32px;
+      }
+      .section-header h3{
+        font-size:28px;
+      }
+    }
+    
+    @media(max-width:600px){
+      nav{display:none}
+      .logo{width:48px;height:48px}
+      .foot-grid {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .family-content,
+      .blog-content{
+        padding:20px;
+      }
+      .cta-section{
+        padding:60px 20px;
+      }
+      .cta-section h3{
+        font-size:28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="logo-hillary.png" alt="Hillary Beauty Store logo" style="width:120px;height:auto;">
+        <div>
+          <h1 style="margin:0;font-size:18px">Online-Store</h1>
+          <div style="font-size:13px;color:var(--muted)">Exclusive Perfumes</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="nav-a" href="index.html">Home</a>
+        <a class="nav-a" href="collections.html">Collections</a>
+        <a class="nav-a" href="discover.html">Discover</a>
+        <a class="nav-a" href="about.html">About</a>
+        <a class="cta" href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Discover Hero -->
+      <section class="discover-hero">
+        <h2>Explore the Art of Fragrance</h2>
+        <p>Dive deep into the world of scents. Learn about fragrance families, notes, and discover the perfect scent that tells your unique story.</p>
+      </section>
+
+      <!-- Scent Families -->
+      <section class="families-section">
+        <div class="section-header">
+          <h3>Fragrance Families</h3>
+          <p>Every fragrance belongs to a family that defines its core character. Explore the main categories to understand your scent preferences.</p>
+        </div>
+        
+        <div class="families-grid">
+          <div class="family-card">
+            <div class="family-image">
+              <img src="https://images.unsplash.com/photo-1544468266-6a8948001c78?q=80&w=1000&auto=format&fit=crop" alt="Floral Fragrances">
+            </div>
+            <div class="family-content">
+              <h4>Floral</h4>
+              <p>Romantic and feminine scents featuring notes of rose, jasmine, lily, and other blossoms.</p>
+              <div class="family-tags">
+                <span class="tag">Romantic</span>
+                <span class="tag">Feminine</span>
+                <span class="tag">Elegant</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="family-card">
+            <div class="family-image">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop" alt="Woody Fragrances">
+            </div>
+            <div class="family-content">
+              <h4>Woody</h4>
+              <p>Earthy and warm scents with notes of sandalwood, cedar, patchouli, and vetiver.</p>
+              <div class="family-tags">
+                <span class="tag">Earthy</span>
+                <span class="tag">Warm</span>
+                <span class="tag">Masculine</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="family-card">
+            <div class="family-image">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop" alt="Fresh Fragrances">
+            </div>
+            <div class="family-content">
+              <h4>Fresh</h4>
+              <p>Clean and uplifting scents featuring citrus, aquatic, and green notes.</p>
+              <div class="family-tags">
+                <span class="tag">Clean</span>
+                <span class="tag">Uplifting</span>
+                <span class="tag">Modern</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="family-card">
+            <div class="family-image">
+              <img src="https://images.unsplash.com/photo-1600857062243-1e13b0132af1?q=80&w=1000&auto=format&fit=crop" alt="Oriental Fragrances">
+            </div>
+            <div class="family-content">
+              <h4>Oriental</h4>
+              <p>Exotic and sensual scents with amber, vanilla, spices, and rich resins.</p>
+              <div class="family-tags">
+                <span class="tag">Sensual</span>
+                <span class="tag">Exotic</span>
+                <span class="tag">Warm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fragrance Notes -->
+      <section class="notes-section">
+        <div class="section-header">
+          <h3>Understanding Fragrance Notes</h3>
+          <p>Fragrances unfold in three distinct layers, each revealing different aspects of the scent over time.</p>
+        </div>
+        
+        <div class="notes-explainer">
+          <div class="notes-visual">
+            <div class="pyramid">
+              <div class="pyramid-layer top-notes">Top Notes</div>
+              <div class="pyramid-layer heart-notes">Heart Notes</div>
+              <div class="pyramid-layer base-notes">Base Notes</div>
+            </div>
+          </div>
+          <div class="notes-content">
+            <h4>The Fragrance Pyramid</h4>
+            <p><strong>Top Notes:</strong> Your first impression of a fragrance. These light, volatile notes evaporate quickly but create the initial scent experience. Common top notes include citrus, light fruits, and herbs.</p>
+            <p><strong>Heart Notes:</strong> The core character of the fragrance emerges after the top notes fade. These middle notes last longer and form the main body of the scent, typically featuring florals, spices, or fruits.</p>
+            <p><strong>Base Notes:</strong> The foundation that gives a fragrance its longevity. These rich, deep notes emerge last and can linger for hours, featuring woods, musk, amber, and vanilla.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seasonal Guide -->
+      <section class="seasonal-section">
+        <div class="section-header">
+          <h3>Seasonal Scent Guide</h3>
+          <p>Discover which fragrances work best for each season and occasion.</p>
+        </div>
+        
+        <div class="seasonal-grid">
+          <div class="season-card">
+            <div class="season-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="white" stroke-width="2"/>
+                <path d="M12 1V3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 21V23" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.22 4.22L5.64 5.64" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.36 18.36L19.78 19.78" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M1 12H3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 12H23" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.22 19.78L5.64 18.36" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.36 5.64L19.78 4.22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Spring</h4>
+            <p>Light florals, fresh greens, and delicate citrus scents that complement the renewal of spring.</p>
+          </div>
+          
+          <div class="season-card">
+            <div class="season-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="white" stroke-width="2"/>
+                <path d="M12 1V3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.22 4.22L5.64 5.64" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.36 18.36L19.78 19.78" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M1 12H3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 12H23" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Summer</h4>
+            <p>Aquatic, citrus, and light floral fragrances that feel refreshing in warm weather.</p>
+          </div>
+          
+          <div class="season-card">
+            <div class="season-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="white" stroke-width="2"/>
+                <path d="M12 2V4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 20V22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.93 4.93L6.34 6.34" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M17.66 17.66L19.07 19.07" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M2 12H4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 12H22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6.34 17.66L4.93 19.07" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M19.07 4.93L17.66 6.34" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Autumn</h4>
+            <p>Warm spices, woody notes, and amber scents that complement the crisp autumn air.</p>
+          </div>
+          
+          <div class="season-card">
+            <div class="season-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="white" stroke-width="2"/>
+                <path d="M12 1V3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.22 4.22L5.64 5.64" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.36 18.36L19.78 19.78" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M1 12H3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 12H23" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4.22 19.78L5.64 18.36" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.36 5.64L19.78 4.22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 13V13.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M9.5 15.5L10.5 14.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14.5 15.5L13.5 14.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>Winter</h4>
+            <p>Rich orientals, deep woods, and spicy scents that provide warmth in cold weather.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scent Finder Quiz -->
+      <section class="quiz-section">
+        <div class="quiz-content">
+          <h3>Find Your Signature Scent</h3>
+          <p>Not sure where to start? Take our quick scent personality quiz to discover fragrances that match your style and preferences.</p>
+          <a href="#" class="btn btn-primary">Start the Quiz</a>
+          
+          <div class="quiz-features">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 3C13.1819 3 14.3522 3.23279 15.4442 3.68508C16.5361 4.13738 17.5282 4.80031 18.364 5.63604C19.1997 6.47177 19.8626 7.46392 20.3149 8.55585C20.7672 9.64778 21 10.8181 21 12C21 13.1819 20.7672 14.3522 20.3149 15.4442C19.8626 16.5361 19.1997 17.5282 18.364 18.364C17.5282 19.1997 16.5361 19.8626 15.4442 20.3149C14.3522 20.7672 13.1819 21 12 21C10.8181 21 9.64778 20.7672 8.55585 20.3149C7.46392 19.8626 6.47177 19.1997 5.63604 18.364C4.80031 17.5282 4.13738 16.5361 3.68508 15.4442C3.23279 14.3522 3 13.1819 3 12C3 9.61305 3.94821 7.32387 5.63604 5.63604C7.32387 3.94821 9.61305 3 12 3Z" stroke="white" stroke-width="2"/>
+                </svg>
+              </div>
+              <h4>Personalized</h4>
+              <p>Questions tailored to your preferences</p>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 6V12L16 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="white" stroke-width="2"/>
+                </svg>
+              </div>
+              <h4>Quick</h4>
+              <p>Only 5 minutes to complete</p>
+            </div>
+            
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 12V22H4V12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M22 7H2V12H22V7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 22V7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 7H16.5C17.163 7 17.7989 6.73661 18.2678 6.26777C18.7366 5.79893 19 5.16304 19 4.5C19 3.83696 18.7366 3.20107 18.2678 2.73223C17.7989 2.26339 17.163 2 16.5 2C13 2 12 7 12 7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 7H7.5C6.83696 7 6.20107 6.73661 5.73223 6.26777C5.26339 5.79893 5 5.16304 5 4.5C5 3.83696 5.26339 3.20107 5.73223 2.73223C6.20107 2.26339 6.83696 2 7.5 2C11 2 12 7 12 7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h4>Expert Recommendations</h4>
+              <p>Curated by our fragrance specialists</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Preview -->
+      <section class="blog-section">
+        <div class="section-header">
+          <h3>Fragrance Insights</h3>
+          <p>Learn more about the world of perfumery with our expert guides and articles.</p>
+        </div>
+        
+        <div class="blog-grid">
+          <div class="blog-card">
+            <div class="blog-image">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=1000&auto=format&fit=crop" alt="Layering Fragrances">
+            </div>
+            <div class="blog-content">
+              <div class="blog-meta">Guide • 5 min read</div>
+              <h4>The Art of Fragrance Layering</h4>
+              <p>Learn how to combine scents to create your own unique fragrance signature.</p>
+              <a href="#" class="read-more">Read More →</a>
+            </div>
+          </div>
+          
+          <div class="blog-card">
+            <div class="blog-image">
+              <img src="https://images.unsplash.com/photo-1615634260167-46a2a589ce6d?q=80&w=1000&auto=format&fit=crop" alt="Fragrance Storage">
+            </div>
+            <div class="blog-content">
+              <div class="blog-meta">Tips • 3 min read</div>
+              <h4>How to Properly Store Your Fragrances</h4>
+              <p>Extend the life of your favorite scents with these simple storage tips.</p>
+              <a href="#" class="read-more">Read More →</a>
+            </div>
+          </div>
+          
+          <div class="blog-card">
+            <div class="blog-image">
+              <img src="https://images.unsplash.com/photo-1613029226232-e2b1ee8b2d2c?q=80&w=1000&auto=format&fit=crop" alt="Scent and Memory">
+            </div>
+            <div class="blog-content">
+              <div class="blog-meta">Science • 4 min read</div>
+              <h4>The Connection Between Scent and Memory</h4>
+              <p>Discover why fragrances have such a powerful effect on our memories and emotions.</p>
+              <a href="#" class="read-more">Read More →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="cta-section">
+        <h3>Ready to Discover Your Perfect Scent?</h3>
+        <p>Browse our exclusive collections and find fragrances that speak to your unique personality.</p>
+        <a href="collections.html" class="btn btn-primary">Explore Collections</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <strong>Hillary Beauty Store</strong>
+          <div class="small" style="margin-top:8px">Crafted fragrances • South Africa</div>
+        </div>
+        <div class="small">
+          <div><strong>Support</strong></div>
+          <div style="margin-top:8px">Shipping • Returns • FAQ</div>
+        </div>
+        <div class="small">
+          <div><strong>Legal</strong></div>
+          <div style="margin-top:8px">Terms • Privacy</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple animation for the fragrance pyramid
+    document.addEventListener('DOMContentLoaded', function() {
+      const pyramidLayers = document.querySelectorAll('.pyramid-layer');
+      
+      // Animate pyramid layers on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            pyramidLayers.forEach((layer, index) => {
+              setTimeout(() => {
+                layer.style.opacity = '1';
+                layer.style.transform = 'translateY(0)';
+              }, index * 300);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+      
+      // Set initial state for animation
+      pyramidLayers.forEach(layer => {
+        layer.style.opacity = '0';
+        layer.style.transform = 'translateY(20px)';
+        layer.style.transition = 'all 0.5s ease';
+      });
+      
+      // Start observing
+      const notesSection = document.querySelector('.notes-section');
+      if (notesSection) {
+        observer.observe(notesSection);
+      }
+    });
+  </script>
+</body>
+</html>
